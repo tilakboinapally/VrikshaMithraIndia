@@ -2,91 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Vriksha Mithra design tokens.
+ * Source of truth: replica/design/tokens.json (checked for WCAG AA contrast).
+ * Values are HSL channels so Tailwind can apply opacity (bg-primary/10).
+ */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 75 40% 98%; /* bg #fbfcf8 */
+    --foreground: 142 33% 11%; /* text #13261a */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 142 33% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 142 33% 11%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 141 55% 27%; /* accent: forest green #1f6b3a */
+    --primary-hover: 142 57% 21%; /* #17532d */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 96 31% 94%; /* surface: sage mist #eef4ea */
+    --secondary-foreground: 142 33% 11%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 96 31% 94%;
+    --muted-foreground: 126 11% 33%; /* text-muted #4a5d4c */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 99 31% 87%; /* surface-strong: pale moss #dce9d5 */
+    --accent-foreground: 142 33% 11%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --leaf: 133 39% 40%; /* #3f8f50, decorative and large text only */
+    --forest: 145 51% 12%; /* #0f2e1c, dark sections */
+    --forest-foreground: 100 38% 92%; /* #e9f3e4 */
+    --forest-muted: 114 20% 71%; /* #a9c4a6 */
+    --lime: 84 62% 68%; /* #b8e07a, highlights on forest */
+    --lime-foreground: 145 51% 12%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 4 76% 40%; /* #b42318 */
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 98 23% 84%; /* #d4e0cd */
+    --input: 112 10% 45%; /* border-input #6b7f68 (3:1 on bg) */
+    --ring: 141 55% 27%;
 
-    --sidebar-background: 0 0% 98%;
+    --radius: 0.75rem;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 75 40% 98%;
+    --sidebar-foreground: 142 33% 11%;
+    --sidebar-primary: 141 55% 27%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 96 31% 94%;
+    --sidebar-accent-foreground: 142 33% 11%;
+    --sidebar-border: 98 23% 84%;
+    --sidebar-ring: 141 55% 27%;
   }
 }
 
@@ -95,7 +62,39 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-lime text-lime-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  .leaf-pattern {
+    background-image: radial-gradient(hsl(var(--leaf) / 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }
