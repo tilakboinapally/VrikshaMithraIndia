@@ -1,34 +1,36 @@
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { impactStats } from "@/content/site";
+import { Reveal } from "@/components/site/Reveal";
+import { SectionHeading } from "@/components/site/PageHeader";
 
-const stats = [
-  { number: "10K+", label: "Trees Planted" },
-  { number: "50+", label: "Communities Served" },
-  { number: "1000+", label: "Volunteers" },
-  { number: "20+", label: "Active Programs" },
-];
-
-export const Stats = () => {
-  return (
-    <section className="py-20 bg-gradient-to-b from-primary to-primary-light">
-      <div className="container px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <h3 className="text-4xl md:text-5xl font-bold text-white mb-2">
-                {stat.number}
-              </h3>
-              <p className="text-white/80">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+/**
+ * Impact numbers. Values stay empty until the board verifies them, so the
+ * section shows "Coming soon" instead of an invented figure.
+ */
+export const Stats = () => (
+  <section className="bg-forest py-20 text-forest-foreground">
+    <div className="container">
+      <SectionHeading
+        onDark
+        eyebrow="Our impact"
+        title="Numbers we can stand behind"
+        intro="We will publish our results here once each figure is checked against our records."
+      />
+      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {impactStats.map((stat, i) => (
+          <Reveal key={stat.label} delay={i * 0.06}>
+            <div className="h-full rounded-2xl border border-forest-foreground/10 bg-forest-foreground/[0.04] p-6">
+              <dt className="text-sm text-forest-muted">{stat.label}</dt>
+              <dd className="mt-3 font-display text-4xl font-semibold text-lime md:text-5xl">
+                {stat.value || <span className="text-xl text-forest-muted md:text-3xl">Coming soon</span>}
+              </dd>
+            </div>
+          </Reveal>
+        ))}
+      </dl>
+      <p className="mt-8 text-sm text-forest-muted">
+        Want to see how we work? <Link to="/about" className="font-semibold text-lime underline-offset-4 hover:underline">Read our story and goals</Link>.
+      </p>
+    </div>
+  </section>
+);

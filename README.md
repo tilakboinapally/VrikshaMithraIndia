@@ -1,69 +1,46 @@
-# Welcome to your Lovable project
+# Vriksha Mithra website
 
-## Project info
+React, Vite, TypeScript, Tailwind and shadcn/ui. Release 1 of the website plan:
+Home, Our story and goals, Board and team, Programs (one page each), Gallery,
+Get involved (volunteer form), Contact form, Privacy, Terms and Refund pages,
+plus an admin area for board profiles and private meeting minutes.
 
-**URL**: https://lovable.dev/projects/1cb5f72a-0c15-4817-803f-48ec0233e667
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/1cb5f72a-0c15-4817-803f-48ec0233e667) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm run build
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
+## Where things live
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `src/content/site.ts`: name, mission, contact details, goals, programs, impact numbers
+- `src/index.css` and `tailwind.config.ts`: the green design tokens (source: `replica/design/tokens.json`)
+- `src/pages/`: one file per page; `src/pages/admin/` for the admin area
+- `supabase/migrations/`: database tables, storage buckets and access rules
+- `CONTENT_TODO.md`: real content still needed before launch
 
-**Use GitHub Codespaces**
+## Admin area setup
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The public site works without a database (forms show a "not saved" note and the
+Board page shows sample profiles). To switch on the admin area and the forms:
 
-## What technologies are used for this project?
+1. Create a Supabase project for the organisation.
+2. Run `supabase/migrations/20261215000000_release1_admin.sql` in its SQL editor.
+3. In Authentication, invite each admin by email (public sign-ups stay off).
+4. Make them an admin in the SQL editor:
+   `insert into public.admins (user_id, email) select id, email from auth.users where email = 'person@example.org';`
+5. In Authentication > URL configuration, add the site address (and `http://localhost:8080`) as redirect URLs.
+6. Copy `.env.example` to `.env.local` and fill in the project URL and anon key.
+   Set the same two variables in the hosting provider. Never commit real keys.
 
-This project is built with .
+Admins sign in at `/admin` with a one-time email link. Access rules:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1cb5f72a-0c15-4817-803f-48ec0233e667) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+| Data | Visitors | Admins |
+|------|----------|--------|
+| Board profiles | read published only | add, edit, hide, delete |
+| Board photos | view | upload, replace, delete |
+| Meeting minutes and files | none | full access |
+| Contact and volunteer forms | send only | read |

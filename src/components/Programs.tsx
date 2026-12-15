@@ -1,72 +1,47 @@
-import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { programs } from "@/content/site";
+import { Reveal } from "@/components/site/Reveal";
+import { SectionHeading } from "@/components/site/PageHeader";
+import { PhotoPlaceholder } from "@/components/site/Placeholder";
+import { ProgramIcon } from "@/components/site/ProgramIcon";
+import { Button } from "@/components/ui/button";
 
-const programs = [
-  {
-    title: "Urban Forestry",
-    description: "Creating green spaces in urban areas through strategic tree planting.",
-    image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
-  },
-  {
-    title: "Community Engagement",
-    description: "Empowering communities through environmental education and workshops.",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-  },
-  {
-    title: "Biodiversity Conservation",
-    description: "Protecting and preserving local ecosystems and wildlife habitats.",
-    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-  },
-];
-
-export const Programs = () => {
-  return (
-    <section className="py-20 bg-white">
-      <div className="container px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
+export const ProgramCards = () => (
+  <div className="grid gap-6 md:grid-cols-3">
+    {programs.map((program, i) => (
+      <Reveal key={program.slug} delay={i * 0.08}>
+        <Link
+          to={`/programs/${program.slug}`}
+          className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-shadow hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Our Programs
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Discover how we're making a difference through our various initiatives
-            and programs focused on environmental conservation.
-          </p>
-        </motion.div>
+          <PhotoPlaceholder label={`${program.title} photo`} className="aspect-[16/10]" />
+          <div className="flex flex-1 flex-col p-6">
+            <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
+              <ProgramIcon name={program.icon} className="h-5 w-5" />
+            </span>
+            <h3 className="text-2xl font-semibold text-foreground">{program.title}</h3>
+            <p className="mt-2 flex-1 text-muted-foreground">{program.summary}</p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              Learn more <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </div>
+        </Link>
+      </Reveal>
+    ))}
+  </div>
+);
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {programs.map((program, index) => (
-            <motion.div
-              key={program.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="overflow-hidden group">
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={program.image}
-                    alt={program.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-primary mb-2">
-                    {program.title}
-                  </h3>
-                  <p className="text-gray-600">{program.description}</p>
-                </div>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+export const Programs = () => (
+  <section className="py-20 md:py-28">
+    <div className="container">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <SectionHeading eyebrow="Our work" title="Three programs, one goal" intro="Each program looks after trees and the people who care for them." />
+        <Button asChild variant="outline" className="mb-10 self-start md:self-auto">
+          <Link to="/programs">All programs</Link>
+        </Button>
       </div>
-    </section>
-  );
-};
+      <ProgramCards />
+    </div>
+  </section>
+);
