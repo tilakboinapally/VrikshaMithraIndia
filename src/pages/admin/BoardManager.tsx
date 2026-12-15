@@ -49,11 +49,10 @@ const MemberDialog = ({ member, open, onClose, nextOrder }: { member: BoardMembe
     setSaving(true);
     try {
       let photo_path = values.photo_path;
-      if (file) {
-        photo_path = await uploadBoardPhoto(file);
-        if (member?.photo_path) await removeBoardPhoto(member.photo_path);
-      }
+      if (file) photo_path = await uploadBoardPhoto(file);
       await saveBoardMember({ ...values, name: values.name.trim(), role: values.role.trim(), bio: values.bio.trim(), photo_path }, member?.id);
+      // Remove the old photo only after the profile points at the new one.
+      if (file && member?.photo_path && member.photo_path !== photo_path) await removeBoardPhoto(member.photo_path);
       await qc.invalidateQueries({ queryKey: ["board-members"] });
       toast.success(member ? "Profile updated" : "Board member added");
       onClose();
