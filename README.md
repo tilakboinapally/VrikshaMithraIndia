@@ -22,6 +22,16 @@ npm run lint
 - `supabase/migrations/`: database tables, storage buckets and access rules
 - `CONTENT_TODO.md`: real content still needed before launch
 
+## Hosting on GitHub Pages (free)
+
+`.github/workflows/deploy-pages.yml` builds the site and publishes it on every push to `main`.
+One-time setup: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
+The site then lives at `https://<user>.github.io/<repo>/`.
+
+When the admin database exists, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under
+**Settings > Secrets and variables > Actions > Variables** (both are safe to be public; the
+access rules protect the data), then re-run the workflow.
+
 ## Admin area setup
 
 The public site works without a database (forms show a "not saved" note and the
@@ -34,7 +44,7 @@ Board page shows sample profiles). To switch on the admin area and the forms:
    `insert into public.admins (user_id, email) select id, email from auth.users where email = 'person@example.org';`
 5. In Authentication > URL configuration, add the site address (and `http://localhost:8080`) as redirect URLs.
 6. Copy `.env.example` to `.env.local` and fill in the project URL and anon key.
-   Set the same two variables in the hosting provider. Never commit real keys.
+   Set the same two variables in the hosting provider (see Hosting above). Never commit real keys.
 
 Admins sign in at `/admin` with a one-time email link. Access rules:
 

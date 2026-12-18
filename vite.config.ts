@@ -5,6 +5,9 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the site from /<repo>/, so the deploy workflow sets VITE_BASE.
+  // Anywhere else (local, Vercel) the site lives at the root.
+  base: process.env.VITE_BASE || "/",
   server: {
     host: "::",
     port: 8080,
