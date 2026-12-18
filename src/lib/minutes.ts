@@ -57,6 +57,11 @@ export async function uploadMinutesFile(file: File): Promise<{ path: string; nam
   return { path, name: file.name };
 }
 
+export async function removeMinutesFile(path: string): Promise<void> {
+  const db = requireSupabase();
+  await db.storage.from(MINUTES_BUCKET).remove([path]);
+}
+
 /** Short-lived link so the file is never public. */
 export async function minutesFileUrl(path: string): Promise<string> {
   const db = requireSupabase();

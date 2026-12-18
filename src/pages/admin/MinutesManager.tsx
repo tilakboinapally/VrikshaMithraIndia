@@ -24,6 +24,7 @@ import {
   deleteMinutes,
   listMinutes,
   minutesFileUrl,
+  removeMinutesFile,
   saveMinutes,
   uploadMinutesFile,
   type MeetingMinutes,
@@ -54,6 +55,8 @@ const MinutesDialog = ({ item, onClose }: { item: MeetingMinutes | null; onClose
         file_name = up.name;
       }
       await saveMinutes({ ...values, title: values.title.trim(), file_path, file_name }, item?.id);
+      // Remove a replaced attachment only after the record points at the new file.
+      if (file && item?.file_path && item.file_path !== file_path) await removeMinutesFile(item.file_path);
       await qc.invalidateQueries({ queryKey: ["meeting-minutes"] });
       toast.success(item ? "Minutes updated" : "Minutes saved");
       onClose();
