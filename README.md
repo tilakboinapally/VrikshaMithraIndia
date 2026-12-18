@@ -5,6 +5,12 @@ Home, Our story and goals, Board and team, Programs (one page each), Gallery,
 Get involved (volunteer form), Contact form, Privacy, Terms and Refund pages,
 plus an admin area for board profiles and private meeting minutes.
 
+## How we work
+
+Requirements, design, architecture, security, testing and release notes live in [`docs/`](docs/README.md).
+Every change starts as a user story in `docs/requirements/` and ships through a pull request
+that passes CI.
+
 ## Run it
 
 ```sh
