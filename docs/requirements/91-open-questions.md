@@ -11,3 +11,4 @@
 | Q7 | Donors in India only, or abroad too? | E04-F01-S01 | Open |
 | Q8 | Iteration length and hours per week available | Iteration plan | Open |
 | Q9 | Languages beyond English | Later | Open |
+| Q10 | How should join and question requests reach WhatsApp while the number stays hidden? A plain WhatsApp click-to-chat link shows the number as soon as it is tapped, so true masking needs the form to go through a server: (a) save the request and send it with the WhatsApp Business API (needs a Meta business account; Meta may charge per message), (b) save the request and alert an admin, who replies from WhatsApp, or (c) accept that the number shows after tapping. Also confirm the number may be stored in a private server setting. | E01-F03-S03 | Open |

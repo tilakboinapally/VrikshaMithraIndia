@@ -12,8 +12,8 @@ Iteration plan is a proposal until agreed (see [Q8](91-open-questions.md)). Effo
 
 ## Iteration 1: admin and forms working
 E05-F04-S01 database · E02-F01-S01 sign-in · E02-F02-S01 board profiles · E02-F03-S01 minutes ·
-E01-F03-S01/S02 forms saving · E02-F06-S01 form inbox · E05-F03-S02 access-rule test · E05-F02-S02 unit tests
-(about 30h)
+E01-F03-S01/S02 forms saving · E01-F03-S03 join and question requests to WhatsApp (after Q10) · E02-F06-S01 form inbox · E05-F03-S02 access-rule test · E05-F02-S02 unit tests
+(about 40h)
 
 ## Iteration 2: real content and quality
 E01-F05-S01 real content · E01-F04-S01 policy review · E02-F04-S01 gallery uploads ·

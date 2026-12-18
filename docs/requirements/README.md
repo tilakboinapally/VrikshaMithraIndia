@@ -9,7 +9,7 @@ Recommended (suggested by Claude, not yet agreed), Parked.
 
 | Epic | Name | Built | Partial | Planned | File |
 |------|------|-------|---------|---------|------|
-| E01 | Public website | 8 | 4 | 1 | [01-epic-public-site.md](01-epic-public-site.md) |
+| E01 | Public website | 8 | 4 | 2 | [01-epic-public-site.md](01-epic-public-site.md) |
 | E02 | Content admin | 0 | 3 | 5 | [02-epic-content-admin.md](02-epic-content-admin.md) |
 | E03 | Transparency | 0 | 0 | 2 | [03-epic-transparency.md](03-epic-transparency.md) |
 | E04 | Donations | 0 | 0 | 3 | [04-epic-donations.md](04-epic-donations.md) |

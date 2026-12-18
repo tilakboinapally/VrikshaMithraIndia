@@ -47,6 +47,13 @@ Visitors learn who Vriksha Mithra is, what it does and how to help. Release 1 me
 - Same rules as E01-F03-S01.
 - Status: Partial · Effort: 3h · Priority: P1 · Depends: E05-F04-S01
 
+**E01-F03-S03** As a visitor I want to send a request to join as a member, or ask a question, so that the organisation's WhatsApp contact receives it without its phone number being shown on the site.
+- Visitor gives name, a way to reply (phone or email), request type (join as member or general question), a message and consent.
+- The request reaches the organisation's WhatsApp contact (the founder president's number).
+- The number never appears on the page, in the site's code or in any link; it is kept in a private server setting, never in this repository.
+- Visitor sees a confirmation; on failure a clear error with Retry; requests also appear in the admin form inbox (E02-F06-S01).
+- Status: Planned · Effort: 6h to 12h depending on Q10 · Priority: P1 (before the site is announced) · Roles: everyone sends · Depends: E05-F04-S01 · **Open:** [Q10](91-open-questions.md)
+
 ## E01-F04 Policy pages
 
 **E01-F04-S01** As a visitor or payment provider I want Privacy, Terms and Refund pages so that the site meets basic legal and gateway requirements.
