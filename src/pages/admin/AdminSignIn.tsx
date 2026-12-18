@@ -19,7 +19,7 @@ export const AdminSignIn = () => {
     setState("sending");
     const { error } = await requireSupabase().auth.signInWithOtp({
       email: email.trim(),
-      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}admin` },
     });
     // Same message whether or not the account exists, so the form does not reveal who is an admin.
     setState(error && error.status !== 422 && error.status !== 400 ? "error" : "sent");
